@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本地密码本</title>
+</head>
+<body>
+<div>
+    <h1>本地密码本</h1>
+    <h3 th:text="${mode == 'add' ? '添加条目' : '修改条目'}"></h3>
+
+    <form class="input-form" method="post" th:object="${code}" th:action="@{/code/save}">
+        <input type="hidden" th:field="*{id}"/>
+        <div>
+            <label>说明：</label>
+            <input type="text" th:field="*{description}">
+        </div>
+        <div>
+            <label>用户名(帐号)：</label>
+            <input type="text" th:field="*{username}">
+        </div>
+        <div>
+            <label>加密密码：</label>
+            <input type="text" th:field="*{password}">
+        </div>
+
+        <div>
+            <label>密钥：</label>
+            <input type="text" th:field="*{secretKey}">
+        </div>
+        <div>
+            <label>密钥提示：</label>
+            <input type="text" th:field="*{keyHint}">
+        </div>
+        <div>
+            <label>双因子认证：</label>
+            <label>
+                <input type="radio" th:field="*{twoFactor}" value="true">✅
+            </label>
+            <label>
+                <input type="radio" th:field="*{twoFactor}" value="false">❌
+            </label>
+        </div>
+        <div>
+            <label>绑定手机：</label>
+            <input type="text" th:field="*{phone}">
+        </div>
+        <div>
+            <label>绑定邮箱：</label>
+            <input type="text" th:field="*{email}">
+        </div>
+        <div>
+            <label>绑定第三方帐号：</label>
+            <input type="text" th:field="*{thirdParty}">
+        </div>
+        <div>
+            <label>访问地址：</label>
+            <input type="text" th:field="*{address}">
+        </div>
+        <div>
+            <label>备注：</label>
+            <textarea th:field="*{remark}"></textarea>
+        </div>
+        <div>
+            <a th:href="@{/}" style="text-decoration:none">
+                <button type="button">返回列表</button>
+            </a>
+            <button class="submit-btn" type="submit" onclick="return confirm('确认保存当前信息？')"
+                    th:text="${mode == 'add' ? '添加' : '修改'}">
+            </button>
+        </div>
+    </form>
+</div>
+<style>
+    .input-form {
+        margin-top: 1rem;
+    }
+    .submit-btn {
+        margin-top: 1rem;
+    }
+</style>
+</body>
+</html>

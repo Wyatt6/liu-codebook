@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本地密码本</title>
+</head>
+<body>
+<div>
+    <th:block th:if="${msg}">
+        <script>
+            alert([[${msg}]]);
+        </script>
+    </th:block>
+
+    <h1>本地密码本</h1>
+    <div th:if="${#lists.isEmpty(codeList)}">密码本为空</div>
+    <div style="width:100%; overflow-x:auto">
+        <table class="data-table" th:unless="${#lists.isEmpty(codeList)}">
+            <tr>
+                <th>序号</th>
+                <th>说明</th>
+                <th>用户名(帐号)</th>
+                <th>加密密码</th>
+                <th>密钥</th>
+                <th>密钥提示</th>
+                <th>双因子认证</th>
+                <th>绑定手机</th>
+                <th>绑定邮箱</th>
+                <th>绑定第三方帐号</th>
+                <th>访问地址</th>
+                <th>备注</th>
+                <th>操作</th>
+            </tr>
+            <tr th:each="item, stat : ${codeList}">
+                <td th:text="${stat.count}"></td>
+                <td th:text="${item.description}"></td>
+                <td th:text="${item.username}"></td>
+                <td th:text="${item.password}"></td>
+                <td th:text="${item.secretKey}"></td>
+                <td th:text="${item.keyHint}"></td>
+                <td th:text="${item.twoFactor ? '✅' : '❌'}"></td>
+                <td th:text="${item.phone}"></td>
+                <td th:text="${item.email}"></td>
+                <td th:text="${item.thirdParty}"></td>
+                <td th:text="${item.address}"></td>
+                <td th:text="${item.remark}"></td>
+                <td>
+                    <a th:href="@{/code/edit/{id}(id=${item.id})}" style="text-decoration:none">
+                        <button type="button">修改</button>
+                    </a>
+                    <a th:href="@{/code/delete/{id}(id=${item.id})}" style="text-decoration:none"
+                       onclick="return confirm('信息删除后不可恢复，确认删除？')">
+                        <button type="button">删除</button>
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="add-btn">
+        <a th:href="@{/code/add}">
+            <button type="button">添加</button>
+        </a>
+    </div>
+</div>
+<style>
+    .data-table {
+        border-collapse: collapse;
+        white-space: nowrap;
+    }
+    .data-table th,
+    .data-table td {
+        border: 1px solid #999999;
+        padding: 8px 12px;
+    }
+    data-table th {
+        background-color: #f3f3f3;
+    }
+
+    .add-btn {
+        margin-top: 1rem;
+    }
+</style>
+</body>
+</html>
