@@ -1,4 +1,4 @@
-package top.liuweiming.liu.codebook.entity;
+package top.liuweiming.codebook.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

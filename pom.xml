@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>top.liuweiming</groupId>
-    <artifactId>liu-codebook</artifactId>
+    <artifactId>m-codebook</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 

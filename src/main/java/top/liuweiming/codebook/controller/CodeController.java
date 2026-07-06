@@ -1,4 +1,4 @@
-package top.liuweiming.liu.codebook.controller;
+package top.liuweiming.codebook.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import top.liuweiming.liu.codebook.entity.Code;
-import top.liuweiming.liu.codebook.repository.CodeRepository;
+import top.liuweiming.codebook.entity.Code;
+import top.liuweiming.codebook.repository.CodeRepository;
 
 import java.util.List;
 

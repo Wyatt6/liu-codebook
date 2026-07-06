@@ -1,4 +1,4 @@
-package top.liuweiming.liu.codebook;
+package top.liuweiming.codebook;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -16,8 +16,8 @@ public class Application {
 
         new Thread(() -> {
             try {
-                System.out.println("程序将在10分钟后自动关闭");
-                TimeUnit.MINUTES.sleep(10);
+                System.out.println("程序将在15分钟后自动关闭");
+                TimeUnit.MINUTES.sleep(15);
                 System.out.println("到达自动关闭时间，正在停止服务");
                 context.close();
             } catch (InterruptedException e) {
